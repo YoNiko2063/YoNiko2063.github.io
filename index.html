@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nikolas Yoo | Electrical and computer engineering student</title>
+  <meta name="description" content="Portfolio of Nikolas Yoo, an electrical and computer engineering student at Rutgers University. Hardware, firmware and data projects.">
+  <meta property="og:title" content="Nikolas Yoo | Electrical and computer engineering student">
+  <meta property="og:description" content="Hardware, firmware and data projects by a Rutgers ECE student.">
+  <meta property="og:image" content="https://yoniko2063.github.io/assets/voice-changer/board-top.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="./">Nikolas Yoo</a>
+  <nav aria-label="Sections">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Nikolas Yoo</h1>
+      <p class="lede">Electrical and computer engineering student at Rutgers, class of 2028. I design circuit boards, write the firmware that runs on them, and test both before anything gets built.</p>
+      <div class="hero-links">
+        <a class="button" href="projects/voice-changer.html">See the voice changer board</a>
+        <a class="button quiet" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <a class="hero-board" href="projects/voice-changer.html">
+      <img src="assets/voice-changer/board-top.png" width="1568" height="1680" alt="Top view of the RP2040 voice changer circuit board, showing the microcontroller, microphone, four knobs and the fuzz switch">
+    </a>
+  </div>
+
+  <section id="projects" class="band">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <!-- PROJECTS: copy an <article> block to add a new one. -->
+      <article class="feature">
+        <div>
+          <h3><a href="projects/voice-changer.html">RP2040 voice changer</a></h3>
+          <p class="meta">Principles of Electrical Engineering II, Rutgers, fall 2026. Team of two.</p>
+          <p>A custom two-layer board that records your voice, changes its pitch, reverses it or turns it robotic, and can do the same live while you talk. A switch sends the audio through an analog fuzz circuit with drive and tone knobs.</p>
+          <p>I worked on the firmware, the simulations that stand in for hardware we don't have yet, and the checks that got the design ready to manufacture.</p>
+          <p><a href="projects/voice-changer.html">Read the full write-up</a></p>
+        </div>
+        <a class="plot" href="projects/voice-changer.html">
+          <img src="assets/voice-changer/feedback-killer.png" width="1100" height="1210" loading="lazy" alt="Spectrograms comparing live audio with the feedback killer off, where a squeal at 1336 Hz persists, and on, where it is notched out">
+        </a>
+      </article>
+
+      <div class="others">
+        <article>
+          <h3>Trading bot</h3>
+          <p class="meta">Python, VectorBT, Alpaca API. 2024.</p>
+          <p>Collects historical stock prices, builds technical indicators such as Bollinger Bands and moving averages, and combines them with a sentiment model run on news sources to decide trades.</p>
+        </article>
+        <article>
+          <h3>Water quality prediction</h3>
+          <p class="meta">Python, MATLAB. 2025.</p>
+          <p>Trained and compared a neural network, a Gaussian process and a random forest to estimate five water quality metrics from seven environmental inputs, using 5,186 samples. Tuned with feature scaling, early stopping and kernel selection, and compared by mean squared error.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <h2>About</h2>
+        <!-- ABOUT: this is the paragraph to rewrite in your own voice. -->
+        <p>I'm an ECE student at Rutgers who likes the point where analog circuits, firmware and data meet. My coursework has taken me from breadboard labs and LTspice into full board design, and my own projects have mostly been in Python.</p>
+        <p>I'm looking for an internship where I can work on hardware, embedded software, or the tools and tests around them.</p>
+      </div>
+      <dl class="facts">
+        <dt>School</dt>
+        <dd>Rutgers University, Piscataway, NJ</dd>
+        <dt>Degree</dt>
+        <dd>B.S. in Electrical and Computer Engineering, expected 2028</dd>
+        <dt>Hardware</dt>
+        <dd>KiCad, LTspice and ngspice, Arduino, RP2040</dd>
+        <dt>Software</dt>
+        <dd>Python (pandas, NumPy, Matplotlib), C for microcontrollers, MATLAB, Git</dd>
+        <dt>Languages</dt>
+        <dd>English, Spanish</dd>
+        <dt>Certificate</dt>
+        <dd>MIT xPRO, Designing and Building AI Products and Services</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="band">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>The quickest way to reach me is a message on LinkedIn.</p>
+      <div class="hero-links">
+        <a class="button" href="https://www.linkedin.com/in/nikolas-yoo2063">Message me on LinkedIn</a>
+        <a class="button quiet" href="https://github.com/YoNiko2063">GitHub profile</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nikolas Yoo, 2026</span>
+    <a href="#top" onclick="window.scrollTo({top:0});return false;">Back to top</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RP2040 voice changer | Nikolas Yoo</title>
+  <meta name="description" content="A custom RP2040 circuit board that records and transforms your voice, live or from a recording, with a switchable analog fuzz stage.">
+  <meta property="og:title" content="RP2040 voice changer">
+  <meta property="og:description" content="A custom board that records, transforms and plays back your voice, with an analog fuzz stage.">
+  <meta property="og:image" content="https://yoniko2063.github.io/assets/voice-changer/board-top.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="home" href="../">Nikolas Yoo</a>
+  <nav aria-label="Site">
+    <a href="../#projects">All projects</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap case-head">
+    <h1>RP2040 voice changer</h1>
+    <p class="lede">A custom circuit board that records your voice, transforms it, changes it live while you talk, and can run it through an analog fuzz circuit.</p>
+    <p class="meta">Principles of Electrical Engineering II, Rutgers University, fall 2026. Team of two.</p>
+  </div>
+
+  <section class="band">
+    <div class="wrap split wide-right">
+      <figure>
+        <img src="../assets/voice-changer/board-top.png" width="1568" height="1680" alt="Top view of the voice changer board. The RP2040 sits on the left, the microphone at top centre, speed and volume knobs on the right edge, and the fuzz circuit with drive and tone knobs along the bottom.">
+        <figcaption>Render of the final board. The strip along the bottom is the fuzz circuit, added by extending the board instead of re-routing the part that already worked.</figcaption>
+      </figure>
+      <div>
+        <h2>What it does</h2>
+        <ul class="plain">
+          <li><strong>Record and transform.</strong> Hold Record, speak for up to six seconds, and play it back pitch-shifted, reversed, as a robot, or with echo. A speed knob bends the pitch from half speed to double while it plays. The recording is saved to flash and survives power-off.</li>
+          <li><strong>Live mode.</strong> Press both buttons and the effect runs on your voice as you speak, with a noise gate, a limiter, and a feedback killer that finds a squeal and notches it out.</li>
+          <li><strong>Analog fuzz.</strong> A slide switch routes the audio through an op-amp and a pair of clipping diodes, with drive and tone knobs.</li>
+        </ul>
+        <ul class="numbers">
+          <li><strong>80 × 86</strong><span>mm, two layers</span></li>
+          <li><strong>88</strong><span>parts, all factory-assembled</span></li>
+          <li><strong>16 kHz</strong><span>audio sample rate</span></li>
+          <li><strong>0</strong><span>ERC and DRC errors</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Signal path</h2>
+      <p>The RP2040's built-in ADC and PWM output handle the audio, so the board needs no separate audio codec. The switch chooses between the clean path and the fuzz; both are fed by the processor.</p>
+      <ol class="chain" aria-label="Signal path from microphone to speaker">
+        <li><span>Electret mic</span></li>
+        <li><span>Preamp, ×46</span></li>
+        <li><span>RP2040 ADC</span></li>
+        <li><span>Effects in firmware</span></li>
+        <li><span>PWM out, 122 kHz</span></li>
+        <li><span>Two-stage low-pass</span></li>
+        <li class="branch"><span>Clean or fuzz</span></li>
+        <li><span>Volume</span></li>
+        <li><span>Class-D amp</span></li>
+        <li><span>8 Ω speaker</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>My part</h2>
+        <p>This was a two-person project. My teammate led the board layout, including the tight routing around the RP2040. I took the design from there to something a factory could build:</p>
+        <ul class="plain">
+          <li>The firmware in C on the Pico SDK: recording, flash storage, the effects, live mode and the feedback killer.</li>
+          <li>A desktop simulator that runs the same firmware code inside a model of a speaker feeding back into the microphone.</li>
+          <li>The analog review and the SPICE validation of the fuzz circuit.</li>
+          <li>Checking every footprint against its datasheet, then the bill of materials, stock checks and manufacturing files.</li>
+        </ul>
+        <p>The course asked us to design with AI tools, and we used Claude Code directly on the KiCad files and the firmware. It was fast at reading datasheets and writing tests. It also made mistakes, so we adopted one rule: no claim counts until there is a script or a measurement behind it. Most of the numbers on this page exist because of that rule.</p>
+      </div>
+      <div>
+        <h3>Problems the review caught</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Volume knob</th><td>Wired backwards. The pot's datasheet puts terminal 1 at the counter-clockwise end, so clockwise turned the volume down. Two pins swapped on the board.</td></tr>
+            <tr><th scope="row">USB connector</th><td>Sat 1.75 mm back from where its datasheet puts the board edge, which would have propped it off its pads. The outline is now notched to match.</td></tr>
+            <tr><th scope="row">Decoupling</th><td>Core supply capacitors moved from about 4 mm to about 2 mm from the RP2040, and the crystal trace cut from 18.3 mm to 9.2 mm, measured by a script from the board file.</td></tr>
+            <tr><th scope="row">Flash writes</th><td>A range check let through an offset that would wrap onto the bootloader. Closed, with a test that fails on the old code.</td></tr>
+            <tr><th scope="row">Parts supply</th><td>The crystal and two pots ran low on stock, so the circuit was adjusted to use parts that were available.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split wide-right">
+      <div>
+        <h2>Testing feedback without a board</h2>
+        <p>Live mode puts a microphone next to a speaker, which is how you get a squeal. With no hardware to test on, I built a simulator that runs the firmware's audio code in a closed loop with a simple room model.</p>
+        <p>The first results looked great until I ran speech through it. The detector was attacking the voice itself: 123 false alarms in 69 seconds, each one costing volume.</p>
+        <p>The fix came from one observation. A squeal stays on one frequency to within a few hertz, and a voice drifts. Requiring the peak to hold still for four analysis blocks dropped the false alarms from 123 to 10, and a real squeal is still caught in 0.11 to 0.20 seconds.</p>
+        <p>Across 12 speech clips, every unprotected run ended in a sustained squeal. With the feedback killer on, none did at any tested loop gain in clean mode.</p>
+      </div>
+      <figure>
+        <div class="plot">
+          <img src="../assets/voice-changer/feedback-killer.png" width="1100" height="1210" loading="lazy" alt="Two spectrograms of the same speech clip at +3 dB loop gain. With the killer off, a bright line at about 1336 Hz continues after the voice stops. With it on, notches at 1336 Hz and 1942 Hz remove the squeal and the output falls silent.">
+        </div>
+        <figcaption>The same clip with the feedback killer off and on, at 3 dB of excess loop gain. The dashed lines mark where it placed notches.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>The fuzz circuit</h2>
+        <p>The fuzz is one op-amp gain stage into two antiparallel diodes, followed by a tone filter and a buffer. Drive sets the gain from 1× to 101×. Tone moves the treble corner from 3.2 kHz down to 0.67 kHz.</p>
+        <p>In SPICE, the drive knob takes a typical speech level from 0.2% to 45% distortion, clipping symmetrically at ±0.61 V. A script compares the simulation file against the schematic, 52 values and connections, so the circuit that was simulated is the circuit on the board.</p>
+        <div class="listen">
+          <div>
+            <label for="a-clean">Test voice, clean</label>
+            <audio id="a-clean" controls preload="none" src="../assets/voice-changer/clean.wav"></audio>
+          </div>
+          <div>
+            <label for="a-fuzz">Same voice through the simulated fuzz, drive at 30%</label>
+            <audio id="a-fuzz" controls preload="none" src="../assets/voice-changer/fuzz-drive30.wav"></audio>
+          </div>
+        </div>
+        <p class="meta">Both clips are a synthesized test voice run through a model of the circuit. They are not recordings from hardware.</p>
+      </div>
+      <figure>
+        <div class="plot">
+          <img src="../assets/voice-changer/drive-curve.png" width="1100" height="410" loading="lazy" alt="Two plots against drive knob rotation for four input levels. Output level rises and flattens as the diodes clip, and distortion rises from under 0.01 percent to about 45 percent.">
+        </div>
+        <figcaption>Output level and distortion against the drive knob, for four input levels. Quiet inputs stay clean for most of the knob's travel, and loud ones clip right away.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What is proven and what is not</h2>
+      <p>No board has been built and tested yet, so everything here is from design checks, SPICE and running the firmware on a laptop.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Electrical and design rule checks</td><td>0 errors, 0 warnings, 0 unconnected pads, schematic matches board</td></tr>
+          <tr><td>Flash storage, power lost mid-save</td><td>29 power-loss points tested, 0 corrupted recordings</td></tr>
+          <tr><td>Speed knob</td><td>0.5× to 2× with exact playback durations</td></tr>
+          <tr><td>Processor load</td><td>About 2,900 of the 7,812 cycles available per sample, as a static upper bound</td></tr>
+          <tr><td>Firmware build</td><td>No warnings, and a second clean build reproduces the image byte for byte</td></tr>
+          <tr><td>Parts</td><td>All 38 distinct parts in stock for five boards</td></tr>
+          <tr><td>Squeal-free live mode on a real speaker</td><td>Not tested. The room model is simplified, and this needs hardware.</td></tr>
+          <tr><td>Real human speech</td><td>Not tested. The speech clips are synthesized.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:1.5rem">The package includes a seven-step bring-up checklist for the first board, ending with the physical squeal test that no simulation replaces.</p>
+      <div class="hero-links">
+        <a class="button" href="../assets/voice-changer/schematic.pdf">Open the schematic (PDF)</a>
+        <a class="button quiet" href="../#projects">Back to all projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nikolas Yoo, 2026</span>
+    <a href="../#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
