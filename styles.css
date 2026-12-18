@@ -24,6 +24,8 @@ body {
   font-size: 1.125rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -166,16 +168,54 @@ figcaption { color: var(--silk-dim); font-size: 0.95rem; margin-top: 0.6rem; max
 footer { padding: 3rem 0 4rem; color: var(--silk-dim); font-size: 1rem; }
 footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
-@media (max-width: 800px) {
+a.plot { display: block; }
+
+/* Large desktop: a little more room and larger type */
+@media (min-width: 1500px) {
+  body { font-size: 1.25rem; }
+  .wrap { width: min(1320px, 100% - 6rem); }
+}
+
+/* Tablet: text-and-figure sections go to one column, figures stay a sensible size */
+@media (max-width: 920px) {
+  .split, .split.wide-right, .feature { grid-template-columns: minmax(0, 1fr); }
+  .split > figure, .feature > .plot { max-width: 38rem; }
+  .split > figure:first-child { max-width: 26rem; }
+}
+
+/* Phone */
+@media (max-width: 680px) {
   body { font-size: 1.0625rem; }
-  .hero, .feature, .split, .split.wide-right, .others { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-top: 1.5rem; gap: 2.5rem; }
-  .hero-board { transform: rotate(2deg); max-width: 26rem; }
+  .wrap { width: min(1120px, 100% - 2rem); }
+  .hero, .others { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 1.5rem 0 3.5rem; gap: 2.5rem; }
+  .hero h1 { font-size: clamp(3.75rem, 21vw, 6rem); }
+  .hero .lede, .case-head .lede { font-size: 1.2rem; }
+  .hero-board { transform: rotate(2deg); max-width: 24rem; margin-inline: auto; }
+  .top nav { gap: 1.1rem; }
+  .button { padding: 0.8rem 1.2rem; }
   .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .others { margin-top: 3rem; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd { margin-bottom: 0.9rem; }
   section { padding: 3rem 0; }
-  table { font-size: 0.98rem; }
+
+  /* Signal path runs top to bottom */
+  .chain { flex-direction: column; gap: 0; }
+  .chain li { flex-direction: column; align-items: flex-start; }
+  .chain li + li::before { width: 3px; height: 0.9rem; margin-left: 1.4rem; }
+
+  /* Tables: label above value */
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.stack tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--trace); }
+  table.stack th, table.stack td { display: block; padding: 0; border: 0; }
+  table.stack td:first-child { color: var(--silk-dim); }
+}
+
+/* Short landscape phones */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hero { padding: 1rem 0 2.5rem; }
+  .hero h1 { font-size: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

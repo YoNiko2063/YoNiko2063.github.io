@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%233d4229'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2d02c'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23f5f4ea'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -87,7 +88,7 @@
       </div>
       <div>
         <h3>Problems the review caught</h3>
-        <table>
+        <table class="stack">
           <tbody>
             <tr><th scope="row">Volume knob</th><td>Wired backwards. The pot's datasheet puts terminal 1 at the counter-clockwise end, so clockwise turned the volume down. Two pins swapped on the board.</td></tr>
             <tr><th scope="row">USB connector</th><td>Sat 1.75 mm back from where its datasheet puts the board edge, which would have propped it off its pads. The outline is now notched to match.</td></tr>
@@ -103,16 +104,16 @@
   <section>
     <div class="wrap split wide-right">
       <div>
-        <h2>Testing feedback without a board</h2>
-        <p>Live mode puts a microphone next to a speaker, which is how you get a squeal. With no hardware to test on, I built a simulator that runs the firmware's audio code in a closed loop with a simple room model.</p>
+        <h2>Testing feedback before the board existed</h2>
+        <p>Live mode puts a microphone next to a speaker, which is how you get a squeal. With no hardware to test on yet, I built a simulator that runs the firmware's audio code in a closed loop with a simple room model.</p>
         <p>The first results looked great until I ran speech through it. The detector was attacking the voice itself: 123 false alarms in 69 seconds, each one costing volume.</p>
         <p>The fix came from one observation. A squeal stays on one frequency to within a few hertz, and a voice drifts. Requiring the peak to hold still for four analysis blocks dropped the false alarms from 123 to 10, and a real squeal is still caught in 0.11 to 0.20 seconds.</p>
         <p>Across 12 speech clips, every unprotected run ended in a sustained squeal. With the feedback killer on, none did at any tested loop gain in clean mode.</p>
       </div>
       <figure>
-        <div class="plot">
+        <a class="plot" href="../assets/voice-changer/feedback-killer.png" aria-label="Open the spectrogram at full size">
           <img src="../assets/voice-changer/feedback-killer.png" width="1100" height="1210" loading="lazy" alt="Two spectrograms of the same speech clip at +3 dB loop gain. With the killer off, a bright line at about 1336 Hz continues after the voice stops. With it on, notches at 1336 Hz and 1942 Hz remove the squeal and the output falls silent.">
-        </div>
+        </a>
         <figcaption>The same clip with the feedback killer off and on, at 3 dB of excess loop gain. The dashed lines mark where it placed notches.</figcaption>
       </figure>
     </div>
@@ -137,9 +138,9 @@
         <p class="meta">Both clips are a synthesized test voice run through a model of the circuit. They are not recordings from hardware.</p>
       </div>
       <figure>
-        <div class="plot">
+        <a class="plot" href="../assets/voice-changer/drive-curve.png" aria-label="Open the drive curve plot at full size">
           <img src="../assets/voice-changer/drive-curve.png" width="1100" height="410" loading="lazy" alt="Two plots against drive knob rotation for four input levels. Output level rises and flattens as the diodes clip, and distortion rises from under 0.01 percent to about 45 percent.">
-        </div>
+        </a>
         <figcaption>Output level and distortion against the drive knob, for four input levels. Quiet inputs stay clean for most of the knob's travel, and loud ones clip right away.</figcaption>
       </figure>
     </div>
@@ -148,8 +149,8 @@
   <section>
     <div class="wrap">
       <h2>What is proven and what is not</h2>
-      <p>No board has been built and tested yet, so everything here is from design checks, SPICE and running the firmware on a laptop.</p>
-      <table>
+      <p>The boards have now been manufactured and delivered. The results below were produced before they arrived, from design checks, SPICE and running the firmware on a laptop. Measurements from the real boards are not on this page yet.</p>
+      <table class="stack">
         <thead>
           <tr><th scope="col">Check</th><th scope="col">Result</th></tr>
         </thead>
@@ -160,11 +161,11 @@
           <tr><td>Processor load</td><td>About 2,900 of the 7,812 cycles available per sample, as a static upper bound</td></tr>
           <tr><td>Firmware build</td><td>No warnings, and a second clean build reproduces the image byte for byte</td></tr>
           <tr><td>Parts</td><td>All 38 distinct parts in stock for five boards</td></tr>
-          <tr><td>Squeal-free live mode on a real speaker</td><td>Not tested. The room model is simplified, and this needs hardware.</td></tr>
-          <tr><td>Real human speech</td><td>Not tested. The speech clips are synthesized.</td></tr>
+          <tr><td>Squeal-free live mode on a real speaker</td><td>Not yet measured on the assembled board. The room model used so far is simplified.</td></tr>
+          <tr><td>Real human speech</td><td>Not yet tested. The speech clips used so far are synthesized.</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:1.5rem">The package includes a seven-step bring-up checklist for the first board, ending with the physical squeal test that no simulation replaces.</p>
+      <p style="margin-top:1.5rem">The design package includes a seven-step bring-up checklist for the assembled boards, ending with the physical squeal test that no simulation replaces.</p>
       <div class="hero-links">
         <a class="button" href="../assets/voice-changer/schematic.pdf">Open the schematic (PDF)</a>
         <a class="button quiet" href="../#projects">Back to all projects</a>
